@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise For You Mom ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+    font-size:28px;
+}
+
+#slideshow{
+    width:95%;
+    max-width:400px;
+    margin:25px auto;
+    position: relative;
+    display:none;
+}
+
+#slide{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,105,180,0.8);
+    transition: opacity 1s ease-in-out;
+    opacity:1;
+}
+
+button{
+    background:#ff5fa2;
+    border:none;
+    color:white;
+    padding:14px 30px;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#ff2f86;
+}
+
+#result{
+    width:90%;
+    max-width:420px;
+    margin:30px auto;
+    font-size:18px;
+    line-height:2;
+    min-height:200px;
+    white-space: pre-wrap;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ A Surprise For You ❤️</h1>
+
+<div id="slideshow">
+    <img id="slide" src="sam1.jpeg">
+</div>
+
+<button onclick="checkPassword()">Tap for Surprise 💖</button>
+
+<div id="result"></div>
+
+<audio id="music" src="music.mp3.mpeg.mp3" loop></audio>
+
+<script>
+let pics = ["sam1.jpeg","sam2.jpeg","sam3.jpeg","sam4.jpeg","sam5.jpeg","sam6.jpeg"];
+let p = 0;
+
+/* SLIDESHOW FUNCTION USING RECURSIVE TIMEOUT */
+function startSlideshow(){
+    const slide = document.getElementById("slide");
+    const slideshowDiv = document.getElementById("slideshow");
+    slideshowDiv.style.display = "block"; // show slideshow
+
+    function nextSlide(){
+        slide.style.opacity = 0; // fade out
+        setTimeout(()=>{
+            p = (p+1) % pics.length;
+            slide.src = pics[p];
+            slide.style.opacity = 1; // fade in
+            setTimeout(nextSlide, 3000); // wait 3s before next fade
+        }, 1000); // fade duration
+    }
+
+    setTimeout(nextSlide, 3000); // start first fade after 3s
+}
+
+/* TYPEWRITER EFFECT */
+function typeText(text){
+    document.getElementById("result").style.display = "block";
+    let i = 0;
+    document.getElementById("result").innerHTML = "";
+    let timer = setInterval(()=>{
+        if(text[i] === "\n"){
+            document.getElementById("result").innerHTML += "<br>";
+        } else {
+            document.getElementById("result").innerHTML += text[i];
+        }
+        i++;
+        if(i >= text.length) clearInterval(timer);
+    },40);
+}
+
+/* MAIN SURPRISE */
+function startSurprise(){
+    document.getElementById("music").play();
+
+    const message = 
+`Happy Birthday my Love ❤️
+
+Every moment with you feels Speacial.
+you make my world better.
+
+I am so grateful for being your son
+i hope in next 7 lives ill be your son.
+
+You are my day and night 🌞
+My favorite person in the entire world 💕
+without you i cant even face a single day
+you are the light in darkness of my life
+
+This little surprise is just to remind you —
+you are deeply loved,
+today and always 💖
+
+May your day be filled with laughter, hugs, and endless joy!
+I can't wait to make more memories with you 🎉`;
+
+    typeText(message);
+    startSlideshow();
+}
+
+/* PASSWORD CHECK */
+function checkPassword(){
+    let pwd = prompt("Enter the password to open the surprise:");
+    if(pwd && pwd.toLowerCase() === "seema"){
+        startSurprise();
+    } else {
+        alert("Incorrect password! Try again 💔");
+    }
+}
+</script>
+
+</body>
+</html>
